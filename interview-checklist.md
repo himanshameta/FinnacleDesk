@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. Module 1 - Layered Architecture; Chat UI in frontend sends request to FastAPI in backend where it is passed to handler.py which queries the Gemini LLM API through gemini_client.py. All layers manage different parts of the workflow of the application, hence many parts to handle each functionality of the system.
 2.
 3.
-4. If the Gemini API fails or times out, FinnacleDesk should catch the error and display a friendly error message instead of crashing. The application should allow the user to retry the request while keeping their original question. The normal response flow makes 1 AI call.
-5.
+4. Module 1 - The application is designed to query the LLM API for a total of 3 attempts along with exponential backoffs. If API remains unresponsive, an error is generated which then prompts the user to try again.
+5. Module 1 - User's prompt along with set of instructions that govern the behaviour of the chatbot, are given to the model. Other information is not sent to the model.
 6.
-7. In my first test, FinnacleDesk used 54 tokens to generate an answer through Gemini. The entire process took 1.5 seconds and required just 1 AI call. The exact monetary cost depends on the Gemini model and its API pricing.
-8.
+7. Module 1 - After prompting the finnacledesk chatbot, the response took 1.5s to generate using 54 tokens. The tokens are counted from gemini's actual response, and langsmith tracks costs for the API.
+8. Module 1 - I worked on integrating gemini LLM API in the system inorder to make the finnacledesk chatbot as well as the funcionality to montior API usage.
