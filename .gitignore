@@ -25,6 +25,7 @@ env/
 
 # ChromaDB index (Module 2)
 chroma_data/
+chroma_data_off/
 chroma.sqlite3
 *.parquet
 
