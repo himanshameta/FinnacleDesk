@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. If the Gemini API fails or times out, FinnacleDesk should catch the error and display a friendly error message instead of crashing. The application should allow the user to retry the request while keeping their original question. The normal response flow makes 1 AI call.
 5.
 6.
-7.
+7. In my first test, FinnacleDesk used 54 tokens to generate an answer through Gemini. The entire process took 1.5 seconds and required just 1 AI call. The exact monetary cost depends on the Gemini model and its API pricing.
 8.
