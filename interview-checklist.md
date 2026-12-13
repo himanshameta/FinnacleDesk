@@ -36,11 +36,23 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Module 1 - Layered Architecture; Chat UI in frontend sends request to FastAPI in backend where it is passed to handler.py which queries the Gemini LLM API through gemini_client.py. All layers manage different parts of the workflow of the application, hence many parts to handle each functionality of the system.
+Module 3a - We add a MCP server for the application to access employee expense claims. Instead of directly accessing files, we allow the application to access external data through MCP tools.
+
 2. Module 2 - Handbook is used to verify Gemini LLM's repsonse which was retrieved by handbook_search.py.
-3.
+
+3. Module 3a - AI Model must ensure that employee expense claims remain confidential, that no other employee shall be able to access someone else's claim. We use MCP context request to make sure the model cannot retrieve expense claims simply from employee IDs.
+
 4. Module 1 - The application is designed to query the LLM API for a total of 3 attempts along with exponential backoffs. If API remains unresponsive, an error is generated which then prompts the user to try again.
+
 5. Module 1 - User's prompt along with set of instructions that govern the behaviour of the chatbot, are given to the model. Other information is not sent to the model.
+Module 3a - Employee data is verifies via metadata. Synthetic client expense data is sent to the model, and no other information.
+
 6. Module 2 - Vector similarity search is used to convert questions into numerical forms known as embeddings. It uses conecpts including vectors and cosine distances to retrieve most relevant infromation.
+
 7. Module 1 - After prompting the finnacledesk chatbot, the response took 1.5s to generate using 54 tokens. The tokens are counted from gemini's actual response, and langsmith tracks costs for the API.
+Module 2 - One gemini API call along with time taken to access handbook.
+Module 3 - Depends on the number of model calls by MCP.
+
 8. Module 1 - I worked on integrating gemini LLM API in the system inorder to make the finnacledesk chatbot as well as the funcionality to montior API usage.
 Module 2 - I implemented the core RAG logic for the application using google's chroma Vector-DB. This was done by developing the method for split_index.py() and other relevant methods.
+Module 3a - I worked on configuring employee expense claim information for finnacledesk through MCP tools. Employee information was deduced from metadata rather than tool arguements.
