@@ -107,3 +107,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3a: the claims tool"."
 **Done:** Added get_my_expense_claims tool to server.py. All 7 tests pass. E017 sees only EXP-0033, E012 sees EXP-0031 and EXP-0027 (newest first). All 8 check.py verifications pass. Tool has zero inputs, reads asker from meta, logs to stderr only.
 **Decision:** Updating guide-state.md and audit.md, then staging files and checking for keys before commit.
+
+## Finish (Deploy), 2026-12-13T10:52:36Z
+**Student said:** (commit request included above)
+**Done:** Key check found no keys in staged files. Committed 7 files (1 modified, 6 added): server.py with the tool, and all guide-docs files. Commit hash 55389f2.
+**Decision:** Module 3a complete.
