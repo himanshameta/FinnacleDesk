@@ -43,6 +43,7 @@ Module 3b - LangGraph was added to manage interactions between AI Model API and 
 
 3. Module 3a - AI Model must ensure that employee expense claims remain confidential, that no other employee shall be able to access someone else's claim. We use MCP context request to make sure the model cannot retrieve expense claims simply from employee IDs.
 Module 3b - A separate guardrail was implemented to make sure that an employee shall not have access to the expense claim information of another employees. Each message is limited to a maximum of 4 gemini API calls.
+Module 4 - The model should not be allowed to approve an expense claim. Incase of unknown employee grade or exceeding limit, the model should not be allowed to approve.
 
 4. Module 1 - The application is designed to query the LLM API for a total of 3 attempts along with exponential backoffs. If API remains unresponsive, an error is generated which then prompts the user to try again.
 
@@ -51,13 +52,16 @@ Module 3a - Employee data is verifies via metadata. Synthetic client expense dat
 
 6. Module 2 - Vector similarity search is used to convert questions into numerical forms known as embeddings. It uses conecpts including vectors and cosine distances to retrieve most relevant infromation.
 Module 3b - A standard directed graph is the implementation data structure for LangGraph's StateGraph. It consists of steps, routing logic and edges to implement various functionalities of the system.
+Module 4 - Python set is used for duplicate detection, along with a decision algorithm.
 
 7. Module 1 - After prompting the finnacledesk chatbot, the response took 1.5s to generate using 54 tokens. The tokens are counted from gemini's actual response, and langsmith tracks costs for the API.
 Module 2 - One gemini API call along with time taken to access handbook.
 Module 3a - Depends on the number of model calls by MCP.
 Module 3b - Due to MCP and additional agent, tool interactions are increased causing more API calls (capped at 4).
+Module 4 - No additional API calls. The testing for the receipt took 1623 tokens and processed in 0.3s.
 
 8. Module 1 - I worked on integrating gemini LLM API in the system inorder to make the finnacledesk chatbot as well as the funcionality to montior API usage.
 Module 2 - I implemented the core RAG logic for the application using google's chroma Vector-DB. This was done by developing the method for split_index.py() and other relevant methods.
 Module 3a - I worked on configuring employee expense claim information for finnacledesk through MCP tools. Employee information was deduced from metadata rather than tool arguements.
 Module 3b - I worked on implementing guardrails for the chatbot as well as LangGraph agent to orchestrate Gemini API and MCP interactions. 
+Module 4 - I worked on building file uploads and assessment in our chatbot. I configured the decision algorithm for the rules as well as sets for duplicate detection.
